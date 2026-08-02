@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URL Shortener</title>
+<body>
+    <div><h1>home page </h1>
+        <h2>the shortid is </h2>
+    <% if (locals.id) { %>
+        <p>http//localhost:7000/url/ <%= id %> </p>
+    <% } %>
+<form method="post" action="/url">
+    <label>enter your label</label>
+    <input type ="text" name="url" placeholder="likh na "/>
+    <button>generate</button>
+</form></div>
+<div>
+    <% if (locals.url) { %>
+        <table>
+            <thead>
+        <th>s.no</th>
+        <th>shortid</th>
+        <th>redirect</th>
+        <th>clicks</th>
+    </thead>
+    <tbody>
+        <% url.forEach((urls,index) => { %>
+         <tr>
+            <td><%=index + 1%> </td>
+            <td><%= urls.shortId %> </td>
+            <td><%= urls.redirectUrl %> </td>
+            <td><%= urls.visithistory.length %></td>
+         </tr>
+        <% }) %>
+    </tbody>
+    <% } %>
+        </table>
+</div>
+</body>
+</html>
